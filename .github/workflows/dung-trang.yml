@@ -27,8 +27,10 @@ jobs:
         run: node cong-cu/ghep-ho-so.mjs
       - name: Đóng dấu tên miền lên ảnh bài viết
         if: steps.ghep.outputs.co == '1'
-        run: |
-          python3 -m pip install --quiet pillow
+                  python3 -m venv "$RUNNER_TEMP/stamp-venv"
+          "$RUNNER_TEMP/stamp-venv/bin/python" -m pip install --quiet Pillow
+          "$RUNNER_TEMP/stamp-venv/bin/python" -I -c "import PIL"
+          "$RUNNER_TEMP/stamp-venv/bin/python" -I cong-cu/dong-dau.py _site "${{ steps.ghep.outputs.host }}" assets/bai-viet
           python3 -I cong-cu/dong-dau.py _site "${{ steps.ghep.outputs.host }}" assets/bai-viet
       - uses: actions/configure-pages@v5
         if: steps.ghep.outputs.co == '1'
